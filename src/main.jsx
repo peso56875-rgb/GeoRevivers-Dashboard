@@ -866,17 +866,9 @@ function Dashboard({ records, setPage, wasteTypes, points, isAdminUnlocked, onOp
                       <td className="cell-qty">{u.tons.toFixed(3)}</td>
                     </tr>
                   ))}
-                  <tr className="uni-plastic-total-row">
-                    <td className="cell-type">Total</td>
-                    <td />
-                    <td className="cell-qty">{UNIVERSITY_PLASTIC_TOTAL.toFixed(3)}</td>
-                  </tr>
                 </tbody>
               </table>
             </div>
-            <p className="uni-plastic-note">
-              Rough estimate: 0.0125 kg/student/day, benchmarked on Delta University (~40,000 students ≈ 0.5 ton/day).
-            </p>
           </div>
         </div>
       </section>
