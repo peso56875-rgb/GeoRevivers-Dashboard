@@ -4,7 +4,7 @@ import {
   LayoutDashboard, Table2, PieChart, Layers, MapPin, Settings as SettingsIcon,
   Plus, Lock, Unlock, ShieldCheck, ArrowRight, ArrowLeft, Search, Bell, X, Trash2,
   Recycle, Activity, Factory, Menu, ChevronLeft, ChevronRight, Check, Eye, EyeOff,
-  Compass, ExternalLink, Sparkles, Building2, TrendingUp, TrendingDown,
+  Compass, ExternalLink, Sparkles, Building2, TrendingUp, TrendingDown, GraduationCap,
 } from "lucide-react";
 import "./styles.css";
 import { initialRecords } from "./data.js";
@@ -39,6 +39,17 @@ const DEFAULT_POINTS = [
   { id:13, name:"Materials Testing Lab",              fullName:"Materials Testing Lab - Faculty of Engineering, Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:64, y:80 },
   { id:14, name:"Road Breaking Collection Point",     fullName:"Road Breaking Collection Point", city:"Delta University · Gamasa", status:"Active", x:20, y:80 },
 ];
+
+const UNIVERSITY_PLASTIC = [
+  { name: "Mansoura University",          tons: 2.312, ring: "≈ 50 km+ ring" },
+  { name: "Kafr El-Sheikh University",    tons: 0.938, ring: "≤ 20 km ring" },
+  { name: "Damietta University",          tons: 0.575, ring: "≤ 20 km ring" },
+  { name: "Port Said University",         tons: 0.386, ring: "≤ 20 km ring" },
+  { name: "Horus University",             tons: 0.313, ring: "≤ 20 km ring" },
+  { name: "Mansoura National University", tons: 0.225, ring: "≤ 20 km ring" },
+  { name: "New Mansoura University",      tons: 0.125, ring: "≤ 20 km ring" },
+];
+const UNIVERSITY_PLASTIC_TOTAL = 4.874;
 
 const DEFAULT_USERS = [
   { id:1, name:"Supervisor Admin", role:"Supervisor", email:"supervisor@georevivers.com", status:"Active", hasAdminAccess:true },
@@ -816,6 +827,57 @@ function Dashboard({ records, setPage, wasteTypes, points, isAdminUnlocked, onOp
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* Partner Universities Plastic Collection Section */}
+      <section className="uni-plastic-section">
+        <div className="section-headline">
+          <h3>Plastic Collection Beyond Campus</h3>
+          <p>GeoRevivers also collects plastic waste from neighboring universities around Delta University</p>
+        </div>
+
+        <div className="uni-plastic-grid">
+          <div className="uni-plastic-summary-card">
+            <div className="metric-icon-circle">
+              <GraduationCap size={20} />
+            </div>
+            <span className="uni-plastic-big">{UNIVERSITY_PLASTIC_TOTAL.toFixed(3)}</span>
+            <span className="uni-plastic-unit">Tons of plastic / day</span>
+            <span className="uni-plastic-sub">Estimated across 7 partner universities</span>
+            <span className="trend-pill positive" style={{ marginTop: 6 }}>Scaling network</span>
+          </div>
+
+          <div className="table-card uni-plastic-table-card">
+            <div className="table-wrap">
+              <table className="modern-table">
+                <thead>
+                  <tr>
+                    <th>University</th>
+                    <th>Distance Ring</th>
+                    <th>Plastic (tons/day)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {UNIVERSITY_PLASTIC.map((u) => (
+                    <tr key={u.name}>
+                      <td className="cell-type">{u.name}</td>
+                      <td><span className="status-pill collected-waste">{u.ring}</span></td>
+                      <td className="cell-qty">{u.tons.toFixed(3)}</td>
+                    </tr>
+                  ))}
+                  <tr className="uni-plastic-total-row">
+                    <td className="cell-type">Total</td>
+                    <td />
+                    <td className="cell-qty">{UNIVERSITY_PLASTIC_TOTAL.toFixed(3)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="uni-plastic-note">
+              Rough estimate: 0.0125 kg/student/day, benchmarked on Delta University (~40,000 students ≈ 0.5 ton/day).
+            </p>
+          </div>
         </div>
       </section>
     </>
@@ -1619,7 +1681,7 @@ function WelcomePage({ onEnter, onExploreMap, records, wasteTypes }) {
           </h1>
 
           <p className="welcome-desc">
-            GeoRevivers turns every construction and organic byproduct across Delta University into certified geotechnical assets—powering sustainable ground improvement with zero waste.
+            GeoRevivers turns every construction byproduct across Delta University into certified geotechnical assets—powering sustainable ground improvement with zero waste.
           </p>
 
           <div className="welcome-action-row">
