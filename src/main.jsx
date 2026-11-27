@@ -24,20 +24,20 @@ const WASTE_IMAGES = {
 };
 
 const DEFAULT_POINTS = [
-  { id:1,  name:"Faculty of Applied Health Sciences", fullName:"Faculty of Applied Health Sciences - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:45, y:24 },
-  { id:2,  name:"Faculty of Artificial Intelligence", fullName:"Faculty of Artificial Intelligence - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:57, y:31 },
-  { id:3,  name:"Faculty of Arts",                    fullName:"Faculty of Arts - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:69, y:39 },
-  { id:4,  name:"Faculty of Business Administration", fullName:"Faculty of Business Administration - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:37, y:42 },
-  { id:5,  name:"Faculty of Energy Engineering",      fullName:"Faculty of Energy Engineering - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:50, y:52 },
-  { id:6,  name:"Faculty of Engineering",             fullName:"Faculty of Engineering - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:64, y:57 },
-  { id:7,  name:"Faculty of Medicine",                fullName:"Faculty of Medicine - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:76, y:49 },
-  { id:8,  name:"Faculty of Nursing",                 fullName:"Faculty of Nursing - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:30, y:60 },
-  { id:9,  name:"Faculty of Oral & Dental Medicine",  fullName:"Faculty of Oral & Dental Medicine - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:42, y:70 },
-  { id:10, name:"Faculty of Pharmacy",                fullName:"Faculty of Pharmacy - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:56, y:76 },
-  { id:11, name:"Faculty of Physical Therapy",        fullName:"Faculty of Physical Therapy - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:70, y:69 },
-  { id:12, name:"Faculty of Veterinary Medicine",     fullName:"Faculty of Veterinary Medicine - Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:82, y:62 },
-  { id:13, name:"Materials Testing Lab",              fullName:"Materials Testing Lab - Faculty of Engineering, Delta University, Gamasa", city:"Delta University · Gamasa", status:"Active", x:64, y:80 },
-  { id:14, name:"Road Breaking Collection Point",     fullName:"Road Breaking Collection Point", city:"Delta University · Gamasa", status:"Active", x:20, y:80 },
+  { id:1,  name:"Faculty of Applied Health Sciences", fullName:"Faculty of Applied Health Sciences - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:45, y:24 },
+  { id:2,  name:"Faculty of Artificial Intelligence", fullName:"Faculty of Artificial Intelligence - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:57, y:31 },
+  { id:3,  name:"Faculty of Arts",                    fullName:"Faculty of Arts - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:69, y:39 },
+  { id:4,  name:"Faculty of Business Administration", fullName:"Faculty of Business Administration - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:37, y:42 },
+  { id:5,  name:"Faculty of Energy Engineering",      fullName:"Faculty of Energy Engineering - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:50, y:52 },
+  { id:6,  name:"Faculty of Engineering",             fullName:"Faculty of Engineering - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:64, y:57 },
+  { id:7,  name:"Faculty of Medicine",                fullName:"Faculty of Medicine - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:76, y:49 },
+  { id:8,  name:"Faculty of Nursing",                 fullName:"Faculty of Nursing - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:30, y:60 },
+  { id:9,  name:"Faculty of Oral & Dental Medicine",  fullName:"Faculty of Oral & Dental Medicine - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:42, y:70 },
+  { id:10, name:"Faculty of Pharmacy",                fullName:"Faculty of Pharmacy - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:56, y:76 },
+  { id:11, name:"Faculty of Physical Therapy",        fullName:"Faculty of Physical Therapy - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:70, y:69 },
+  { id:12, name:"Faculty of Veterinary Medicine",     fullName:"Faculty of Veterinary Medicine - Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:82, y:62 },
+  { id:13, name:"Materials Testing Lab",              fullName:"Materials Testing Lab - Faculty of Engineering, Delta University, New Mansoura", city:"Delta University · New Mansoura", status:"Active", x:64, y:80 },
+  { id:14, name:"Road Breaking Collection Point",     fullName:"Road Breaking Collection Point", city:"Delta University · New Mansoura", status:"Active", x:20, y:80 },
 ];
 
 const UNIVERSITY_PLASTIC = [
@@ -69,7 +69,7 @@ const PAGE_TITLES = {
 };
 
 function shortPoint(p) {
-  return (p || "").replace(" - Delta University, Gamasa", "").replace(" - Faculty of Engineering, Delta University, Gamasa", "");
+  return (p || "").replace(" - Delta University, New Mansoura", "").replace(" - Faculty of Engineering, Delta University, New Mansoura", "");
 }
 
 function formatDate(date) {
@@ -332,7 +332,7 @@ function Sidebar({ page, setPage, isOpen, onClose, isAdminUnlocked, onOpenPinMod
         <img src="/georevivers-logo.jpeg" alt="GeoRevivers" className="brand-logo-img" />
         <div className="brand-text">
           <h2>GeoRevivers</h2>
-          <small>Delta University · Gamasa</small>
+          <small>Delta University · New Mansoura</small>
         </div>
       </button>
 
@@ -448,7 +448,7 @@ function Topbar({ page, setPage, onToggleMenu, isAdminUnlocked, onOpenPinModal, 
         </button>
         <div className="topbar-left">
           <h1>{title}</h1>
-          <small>{todayFormatted} · Delta University, Gamasa</small>
+          <small>{todayFormatted} · Delta University, New Mansoura</small>
         </div>
       </div>
 
@@ -1219,8 +1219,8 @@ function CollectionPoints({ points, addPoint, removePoint }) {
     if (!name.trim()) { setErr("Point name is required."); return; }
     addPoint({
       name: name.trim(),
-      fullName: `${name.trim()} - Delta University, Gamasa`,
-      city: "Delta University · Gamasa",
+      fullName: `${name.trim()} - Delta University, New Mansoura`,
+      city: "Delta University · New Mansoura",
       status: "Active",
       x: 50,
       y: 50,
@@ -1264,7 +1264,7 @@ function CollectionPoints({ points, addPoint, removePoint }) {
             <div className="table-toolbar">
               <div>
                 <h3 style={{ margin: "0 0 4px", fontSize: 17, fontFamily: "var(--font-display)" }}>Campus Points ({points.length})</h3>
-                <small style={{ color: "var(--text-muted)" }}>Delta University for Science & Technology, Gamasa</small>
+                <small style={{ color: "var(--text-muted)" }}>Delta University for Science & Technology, New Mansoura</small>
               </div>
               <button type="button" className="btn-primary" onClick={() => setShow(true)}>
                 <Plus size={16} /> Add Point
@@ -1297,7 +1297,7 @@ function CollectionPoints({ points, addPoint, removePoint }) {
           <div className="chart-card" style={{ padding: 14 }}>
             <div style={{ padding: "10px 10px 16px" }}>
               <h3 style={{ margin: "0 0 4px", fontSize: 16, fontFamily: "var(--font-display)" }}>Delta Campus Map</h3>
-              <small style={{ color: "#64748b" }}>Gamasa, International Coastal Road, Dakahlia</small>
+              <small style={{ color: "#64748b" }}>New Mansoura, International Coastal Road, Dakahlia</small>
             </div>
             <div style={{ height: 380, borderRadius: 16, overflow: "hidden", border: "1px solid #e2e8f0" }}>
               <iframe
@@ -1758,7 +1758,7 @@ function WelcomePage({ onEnter, onExploreMap, records, wasteTypes }) {
                 />
                 <div className="university-sub-text">
                   <strong>Delta University</strong>
-                  <small>For Science &amp; Technology · Gamasa</small>
+                  <small>For Science &amp; Technology · New Mansoura</small>
                 </div>
               </div>
             </div>
@@ -1820,7 +1820,7 @@ function WelcomePage({ onEnter, onExploreMap, records, wasteTypes }) {
             <span><Compass size={13} /> Methodology &amp; Engineering</span>
             <h2>How GeoRevivers Closes the Campus Loop</h2>
             <p>
-              From collection at university faculty points to certified sub-base stabilization on the Mediterranean coastal soil of Gamasa.
+              From collection at university faculty points to certified sub-base stabilization on the Mediterranean coastal soil of New Mansoura.
             </p>
           </div>
 
@@ -1867,7 +1867,7 @@ function WelcomePage({ onEnter, onExploreMap, records, wasteTypes }) {
 
       {/* Footer */}
       <footer className="welcome-footer">
-        GeoRevivers Environmental Operations System · Delta University for Science &amp; Technology · Gamasa, Egypt
+        GeoRevivers Environmental Operations System · Delta University for Science &amp; Technology · New Mansoura, Egypt
       </footer>
     </div>
   );

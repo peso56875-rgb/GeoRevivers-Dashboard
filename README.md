@@ -1,6 +1,6 @@
 # GeoRevivers Dashboard
 
-A cinematic operations dashboard for GeoRevivers — sustainable ground improvement at Delta University for Science & Technology, Gamasa.
+A cinematic operations dashboard for GeoRevivers — sustainable ground improvement at Delta University for Science & Technology, New Mansoura.
 
 The interface was rebuilt as a full visual system (aurora landing, command overview, live ledger, analytics, faculty network) without changing the underlying dataset, storage keys, or admin workflow.
 
